@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- `compose_email(mode="open")` with a plain-text body and no attachments no longer shows the text as a quotation (coloured in Apple Mail, `> ` in plain text). Mail 16 quotes any body set through AppleScript, so the window is now opened with Mail's `mailto` command and the sender is picked in its From menu. The other plain-text modes still quote the body and now say so in their result (#88).
 - `reply_to_email` never found the reply's own window, so every reply (send, draft and open) stopped with "Could not identify the reply's own window (0 new Mail windows appeared)" and nothing was pasted. The window capture from #160 iterated the bare `(id of every window)` reference, which Mail rejects ("Can't make item 1 of id of every window into type specifier"), and a `try` hid the error. The ids are now copied into a list first.
 - `reply_to_email(mode="draft")` left the reply open behind Mail's "Save this message as a draft?" prompt instead of saving it: on Mail 16, `close window ... saving yes` asks rather than saves. The reply is now saved with `save` after the paste and its own window closed with `saving no`.
 - Mailbox lookups for `"Drafts"` now try localized names (`Borradores`, `Brouillons`, `Entwürfe`, ...), as `"INBOX"` already did, so reply drafts on Exchange or non-English accounts can be verified.
